@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570">
+<rect width="900" height="570" fill="#faf8f3"/>
+<text x="55" y="58" font-family="Georgia" font-size="29" font-weight="bold" fill="#233746">The day gets later. Delays climb.</text>
+<text x="55" y="91" font-family="Arial" font-size="16" fill="#69777e">RDU departures · July–August 2026 · 15+ minutes late</text>
+<line x1="95" y1="460.0" x2="850" y2="460.0" stroke="#e0e2de"/>
+<text x="76" y="465.0" text-anchor="end" font-family="Arial" font-size="16" fill="#68757a">0%</text>
+<line x1="95" y1="396.0" x2="850" y2="396.0" stroke="#e0e2de"/>
+<text x="76" y="401.0" text-anchor="end" font-family="Arial" font-size="16" fill="#68757a">10%</text>
+<line x1="95" y1="332.0" x2="850" y2="332.0" stroke="#e0e2de"/>
+<text x="76" y="337.0" text-anchor="end" font-family="Arial" font-size="16" fill="#68757a">20%</text>
+<line x1="95" y1="268.0" x2="850" y2="268.0" stroke="#e0e2de"/>
+<text x="76" y="273.0" text-anchor="end" font-family="Arial" font-size="16" fill="#68757a">30%</text>
+<line x1="95" y1="204.0" x2="850" y2="204.0" stroke="#e0e2de"/>
+<text x="76" y="209.0" text-anchor="end" font-family="Arial" font-size="16" fill="#68757a">40%</text>
+<line x1="95" y1="140.0" x2="850" y2="140.0" stroke="#e0e2de"/>
+<text x="76" y="145.0" text-anchor="end" font-family="Arial" font-size="16" fill="#68757a">50%</text>
+<rect x="170" y="370.4" width="125" height="89.60000000000002" rx="5" fill="#d3d6d3"/>
+<text x="232" y="353.4" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#6d797d">14.0%</text>
+<text x="232" y="500" text-anchor="middle" font-family="Arial" font-size="20" fill="#233746">Morning</text>
+<rect x="420" y="231.51999999999998" width="125" height="228.48000000000002" rx="5" fill="#d3d6d3"/>
+<text x="482" y="214.51999999999998" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#6d797d">35.7%</text>
+<text x="482" y="500" text-anchor="middle" font-family="Arial" font-size="20" fill="#233746">Afternoon</text>
+<rect x="670" y="156.64" width="125" height="303.36" rx="5" fill="#bd5a40"/>
+<text x="732" y="139.64" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#bd5a40">47.4%</text>
+<text x="732" y="500" text-anchor="middle" font-family="Arial" font-size="20" fill="#233746">Evening</text>
+<text x="450" y="548" text-anchor="middle" font-family="Arial" font-size="15" fill="#68757a">Observed percentages · not adjusted for other factors</text>
+</svg>

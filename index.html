@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Andy Zhou">
+
+<title>The Later You Fly, the More You Wait</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="RDU_Delay_Story_Repaired_files/libs/clipboard/clipboard.min.js"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-html/popper.min.js"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-html/anchor.min.js"></script>
+<link href="RDU_Delay_Story_Repaired_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="RDU_Delay_Story_Repaired_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="RDU_Delay_Story_Repaired_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="RDU_Delay_Story_Repaired_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="RDU_Delay_Story_Repaired_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
+<script src="RDU_Delay_Story_Repaired_files/libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
+<meta cr-debug-mode="false">
+<meta cr-remove-header-space="false">
+
+
+<link rel="stylesheet" href="_extensions/qmd-lab/closeread/closeread.css">
+<link rel="stylesheet" href="styles_compact.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Later You Fly, the More You Wait</h1>
+<p class="subtitle lead">A data story about departure delays at Raleigh-Durham International Airport</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Andy Zhou </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="story-kicker">
+<p>RDU AIRPORT / JULY–AUGUST 2026</p>
+</div>
+<section id="what-changes-between-the-first-flight-of-the-day-and-the-last" class="level2">
+<h2 class="anchored" data-anchor-id="what-changes-between-the-first-flight-of-the-day-and-the-last">What changes between the first flight of the day and the last?</h2>
+<p>A flight scheduled for the morning and one scheduled for the evening may leave from the same airport. But their chances of departing late look very different. <strong>The clock reveals a striking pattern.</strong></p>
+<p>We examined <strong>9,120 non-cancelled departures</strong> from Raleigh–Durham International Airport (RDU) in July and August 2026. A flight counts as delayed when it departs <strong>15 minutes or more</strong> after its scheduled time.</p>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<section id="morning-a-quieter-start" class="level3 narrative trigger">
+<h3 class="narrative anchored" data-anchor-id="morning-a-quieter-start">01 / Morning: a quieter start</h3>
+</section>
+<div class="trigger new-trigger" data-focus-on="cr-morning">
+<div class="narrative">
+<p><strong>14.0% of morning departures</strong> were delayed by at least 15 minutes.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>For travelers, that is roughly <strong>one delayed departure in seven</strong>. Put another way, most morning flights in our sample left without crossing the 15-minute delay threshold. That makes the morning a useful baseline for the rest of our story: we can see how the share of delayed departures changes as the scheduled departure time moves later.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>But this is an <strong>observed average</strong>, not a guarantee that any individual morning flight will leave on time. The flights scheduled in the morning may differ from later departures in airline, route, and other characteristics. Our first chart describes what happened; it does not yet explain why.</p>
+</div>
+</div>
+<section id="afternoon-the-pattern-changes" class="level3 narrative trigger">
+<h3 class="narrative anchored" data-anchor-id="afternoon-the-pattern-changes">02 / Afternoon: the pattern changes</h3>
+</section>
+<div class="trigger new-trigger" data-focus-on="cr-afternoon">
+<div class="narrative">
+<p>By the afternoon, the observed delay rate rose to <strong>35.7%</strong>.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>That is <strong>21.7 percentage points higher</strong> than the morning rate. The afternoon is not simply a continuation of the morning: in this dataset, more than one in three afternoon flights departed at least 15 minutes late.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>Imagine 100 departures in each period. Approximately <strong>36 afternoon flights</strong> would be delayed, compared with <strong>14 morning flights</strong>. The gap is <strong>21.7 percentage points</strong>—a difference in percentages, rather than a 21.7% relative increase. It is large enough to matter even before we ask what might be driving it.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>This transition also changes the operational question. If airport teams only pay close attention when the evening rush begins, they may miss a substantial rise already visible in the afternoon. Monitoring when delays start increasing could be more informative than waiting for the day’s highest rate.</p>
+</div>
+</div>
+<section id="evening-nearly-every-other-departure" class="level3 narrative trigger">
+<h3 class="narrative anchored" data-anchor-id="evening-nearly-every-other-departure">03 / Evening: nearly every other departure</h3>
+</section>
+<div class="trigger new-trigger" data-focus-on="cr-evening">
+<div class="narrative">
+<p>The evening delay rate reached <strong>47.4%</strong>.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>That is <strong>33.4 percentage points above morning</strong>—a striking difference within the same airport and two-month period. Put differently, nearly one in two evening departures crossed the 15-minute threshold.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The evening percentage was approximately <strong>3.4 times</strong> the morning percentage. For someone choosing between departures, that contrast is memorable. For an airport operations team, it raises a harder question: is the pattern linked to the time of day itself, or to the types of flights and carriers that operate later?</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The chart cannot separate those explanations. Morning and evening departures do not necessarily have the same airlines, routes, or schedules. <strong>Moving a flight earlier is not proven to prevent a delay.</strong> To look beyond the raw percentages, we next compare flights while accounting for several measured differences.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-morning" class="sticky">
+<p><img src="images/delay_morning.svg" class="img-fluid" alt="Morning delay rate of 14.0 percent highlighted in a three-bar chart."></p>
+</div>
+<div id="cr-afternoon" class="sticky">
+<p><img src="images/delay_afternoon.svg" class="img-fluid" alt="Afternoon delay rate of 35.7 percent highlighted in a three-bar chart."></p>
+</div>
+<div id="cr-evening" class="sticky">
+<p><img src="images/delay_evening.svg" class="img-fluid" alt="Evening delay rate of 47.4 percent highlighted in a three-bar chart."></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="is-this-just-because-different-airlines-fly-at-different-times" class="level2">
+<h2 class="anchored" data-anchor-id="is-this-just-because-different-airlines-fly-at-different-times">Is this just because different airlines fly at different times?</h2>
+<p>Not necessarily. Airlines operate different routes and schedules, so a simple comparison of percentages cannot tell the whole story.</p>
+<p>To investigate, we used <strong>logistic regression</strong> to account for airline, flight distance, day of the week, and month. We also allowed the relationship between departure period and delay to differ by airline.</p>
+<p>The results still showed higher evening-versus-morning delay odds within several airlines—but the size of the association varied. <strong>Scroll through the next chart to see two contrasting examples.</strong></p>
+<p><strong>The evening effect is not identical across carriers.</strong></p>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-odds-overview">
+<div class="narrative">
+<p>We compared evening flights with morning flights <strong>within the same airline</strong>, adjusting for flight distance, day of week, and month.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The dots are <strong>odds ratios</strong>. A value above 1 means that the modeled odds of a delay were higher in the evening. The horizontal whiskers represent <strong>95% confidence intervals</strong>.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The model includes an <strong>airline-by-departure-period interaction</strong>, which means we do not assume every airline has the same evening-versus-morning relationship. The two carriers highlighted here provide a clear illustration of how different those associations can look.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>One important distinction: an odds ratio is <strong>not a ratio of delay probabilities</strong>. Odds compare the probability of a delay with the probability of no delay. These results therefore describe modeled relative odds, not how many times as many flights were delayed.</p>
+</div>
+</div>
+<section id="southwest-the-largest-contrast-shown-here" class="level3 narrative trigger">
+<h3 class="narrative anchored" data-anchor-id="southwest-the-largest-contrast-shown-here">02 / Southwest: the largest contrast shown here</h3>
+</section>
+<div class="trigger new-trigger" data-focus-on="cr-odds-southwest">
+<div class="narrative">
+<p>For <strong>Southwest</strong>, the adjusted evening-to-morning odds ratio was <strong>22.78</strong> (95% CI: <strong>16.14–32.15</strong>).</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>This indicates a particularly pronounced time-of-day association among Southwest departures in our sample. It does <strong>not</strong> mean that 22.78 times as many Southwest flights were delayed, nor does it establish that Southwest is less reliable than another carrier.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>This estimate stands out, but it should guide investigation rather than trigger a quick judgment about the carrier. An airport–airline review might examine whether late-arriving aircraft, short turnaround windows, or disruptions earlier in the day are associated with these departures. <strong>Those mechanisms are hypotheses</strong>, not findings established by this model.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The comparison is within Southwest—its evening departures versus its morning departures after adjustment—not Southwest versus Delta. A large within-airline contrast does not automatically imply worse overall on-time performance than another airline.</p>
+</div>
+</div>
+<section id="delta-still-elevated-but-different" class="level3 narrative trigger">
+<h3 class="narrative anchored" data-anchor-id="delta-still-elevated-but-different">03 / Delta: still elevated, but different</h3>
+</section>
+<div class="trigger new-trigger" data-focus-on="cr-odds-delta">
+<div class="narrative">
+<p>For <strong>Delta</strong>, the adjusted evening-to-morning odds ratio was <strong>5.42</strong> (95% CI: <strong>3.77–7.79</strong>).</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The estimated association is smaller than Southwest’s, but evening delay odds are still higher than morning delay odds in this model.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>This contrast illustrates why we included an <strong>airline-by-departure-period interaction</strong>. One airport-wide number could hide substantial differences in the observed pattern.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The contrast helps explain why a single airport-wide estimate would hide useful variation. Still, the two confidence intervals describe uncertainty around <strong>each</strong> estimate; they are not themselves a formal test that Southwest’s and Delta’s effects differ. That question requires a direct statistical comparison.</p>
+</div>
+</div>
+<div class="trigger">
+<div class="narrative">
+<p>The practical takeaway is to investigate time-of-day patterns <strong>with each airline</strong>, rather than assume that one explanation or one operational response will fit everyone. These results help identify questions to ask; they do not identify the causes of delays.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-odds-overview" class="sticky">
+<p><img src="images/odds_overview.svg" class="img-fluid" alt="Selected airline adjusted odds ratios for evening versus morning: Southwest 22.78 and Delta 5.42, with 95 percent confidence intervals."></p>
+</div>
+<div id="cr-odds-southwest" class="sticky">
+<p><img src="images/odds_southwest.svg" class="img-fluid" alt="Southwest adjusted evening-to-morning odds ratio highlighted at 22.78, with confidence interval 16.14 to 32.15."></p>
+</div>
+<div id="cr-odds-delta" class="sticky">
+<p><img src="images/odds_delta.svg" class="img-fluid" alt="Delta adjusted evening-to-morning odds ratio highlighted at 5.42, with confidence interval 3.77 to 7.79."></p>
+</div>
+<section id="comparing-like-with-like" class="level3 sticky">
+<h3 class="sticky anchored" data-anchor-id="comparing-like-with-like">01 / Comparing like with like</h3>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="what-might-be-behind-the-evening-pattern" class="level2">
+<h2 class="anchored" data-anchor-id="what-might-be-behind-the-evening-pattern">What might be behind the evening pattern?</h2>
+<p>A late departure can reflect more than its scheduled time. Weather, congestion, aircraft arriving late from earlier flights, and crew availability are all plausible explanations.</p>
+<p>Our analysis did <strong>not</strong> directly measure those operational factors. So we cannot say which one explains the pattern, or whether moving a flight to an earlier time would prevent its delay.</p>
+</section>
+<section id="what-should-rdu-do-with-these-findings" class="level2">
+<h2 class="anchored" data-anchor-id="what-should-rdu-do-with-these-findings">What should RDU do with these findings?</h2>
+<section id="watch-the-afternoon-and-evening-more-closely" class="level3 takeaway">
+<h3 class="anchored" data-anchor-id="watch-the-afternoon-and-evening-more-closely">01 / Watch the afternoon and evening more closely</h3>
+<p>These periods had substantially higher observed delay rates. They are sensible starting points for operational monitoring.</p>
+</section>
+<section id="investigate-differences-with-airline-partners" class="level3 takeaway">
+<h3 class="anchored" data-anchor-id="investigate-differences-with-airline-partners">02 / Investigate differences with airline partners</h3>
+<p>Airport operations teams could work with airline station managers to identify where delays accumulate during the day.</p>
+</section>
+<section id="find-the-causes-before-changing-schedules" class="level3 takeaway">
+<h3 class="anchored" data-anchor-id="find-the-causes-before-changing-schedules">03 / Find the causes before changing schedules</h3>
+<p>Link delay records to weather, incoming-aircraft, congestion, and staffing data. Then test whether the patterns persist in other seasons.</p>
+</section>
+</section>
+<section id="the-question-worth-asking-next" class="level2">
+<h2 class="anchored" data-anchor-id="the-question-worth-asking-next">The question worth asking next</h2>
+<div class="closing-line">
+<p><strong>What happens over the course of a day that makes evening departures more vulnerable to delays?</strong></p>
+</div>
+<p>Our results offer a place to start looking—not a causal answer. They cover <strong>one airport, two summer months, and non-cancelled flights only</strong>.</p>
+<p><em>Source: U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance Data, July–August 2026. Analysis based on the IDS 702 RDU flight-delay project.</em></p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

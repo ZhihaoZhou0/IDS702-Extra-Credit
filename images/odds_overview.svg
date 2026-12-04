@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570">
+<rect width="900" height="570" fill="#faf8f3"/>
+<text x="55" y="60" font-family="Georgia" font-size="28" font-weight="bold" fill="#233746">Not every airline follows the same pattern</text>
+<text x="55" y="92" font-family="Arial" font-size="16" fill="#69777e">Adjusted evening vs. morning delay odds · selected carriers</text>
+<line x1="140.0" y1="145" x2="140.0" y2="445" stroke="#e1e3df"/>
+<text x="140.0" y="478" text-anchor="middle" font-family="Arial" font-size="17" fill="#63717a">1</text>
+<line x1="267.8" y1="145" x2="267.8" y2="445" stroke="#e1e3df"/>
+<text x="267.8" y="478" text-anchor="middle" font-family="Arial" font-size="17" fill="#63717a">2</text>
+<line x1="436.7" y1="145" x2="436.7" y2="445" stroke="#e1e3df"/>
+<text x="436.7" y="478" text-anchor="middle" font-family="Arial" font-size="17" fill="#63717a">5</text>
+<line x1="564.5" y1="145" x2="564.5" y2="445" stroke="#e1e3df"/>
+<text x="564.5" y="478" text-anchor="middle" font-family="Arial" font-size="17" fill="#63717a">10</text>
+<line x1="692.2" y1="145" x2="692.2" y2="445" stroke="#e1e3df"/>
+<text x="692.2" y="478" text-anchor="middle" font-family="Arial" font-size="17" fill="#63717a">20</text>
+<line x1="820.0" y1="145" x2="820.0" y2="445" stroke="#e1e3df"/>
+<text x="820.0" y="478" text-anchor="middle" font-family="Arial" font-size="17" fill="#63717a">40</text>
+<text x="125" y="247" text-anchor="end" font-family="Arial" font-size="21" fill="#233746">Southwest</text>
+<line x1="652.7" y1="240" x2="779.7" y2="240" stroke="#bd5a40" stroke-width="5"/>
+<circle cx="716.2" cy="240" r="10" fill="#bd5a40"/>
+<text x="716.2" y="216" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#bd5a40">22.78×</text>
+<text x="125" y="382" text-anchor="end" font-family="Arial" font-size="21" fill="#233746">Delta</text>
+<line x1="384.6" y1="375" x2="518.4" y2="375" stroke="#b5c0c5" stroke-width="5"/>
+<circle cx="451.5" cy="375" r="10" fill="#b5c0c5"/>
+<text x="451.5" y="351" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#b5c0c5">5.42×</text>
+<text x="475" y="526" text-anchor="middle" font-family="Arial" font-size="16" fill="#63717a">Odds ratio (logarithmic scale) · whiskers = 95% confidence intervals</text>
+</svg>

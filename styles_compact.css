@@ -1,0 +1,82 @@
+/* RDU editorial redesign — preserves Closeread sticky mechanics */
+:root {
+  --rdu-paper: #f7f3ec;
+  --rdu-ink: #233746;
+  --rdu-muted: #586775;
+  --rdu-blue: #3c7898;
+  --rdu-orange: #cb784b;
+  --rdu-panel: #ebe8e1;
+}
+html, body { background: var(--rdu-paper); color: var(--rdu-ink); }
+body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.75; }
+h1, h2, h3, .title { color: var(--rdu-ink); }
+h1, .title { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -.025em; }
+h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 650; letter-spacing: -.015em; }
+h3 { font-family: Arial, Helvetica, sans-serif; font-size: 1.1rem; font-weight: 700; }
+p { max-width: 72ch; }
+strong { color: var(--rdu-ink); }
+.story-kicker { color: var(--rdu-orange); font: 700 .78rem/1.5 Arial, sans-serif; letter-spacing: .16em; margin-top: 2rem; }
+.takeaway { background: #fffaf3; border-left: 4px solid var(--rdu-orange); border-radius: 0 12px 12px 0; padding: .9rem 1.3rem; margin: 1.3rem 0; box-shadow: 0 4px 18px rgba(35,55,70,.04); }
+.takeaway h3 { color: var(--rdu-blue); margin-top: .2rem; }
+.takeaway p { margin-bottom: .3rem; }
+.closing-line { font-size: clamp(1.5rem, 2.5vw, 2.3rem); line-height: 1.4; color: var(--rdu-ink); margin: 2rem 0; }
+/* Replace the default flat gray scrollytelling canvas with warm editorial paper. */
+.cr-section { background: var(--rdu-panel) !important; }
+.cr-section img { display: block; width: 100%; height: auto; object-fit: contain; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(35,55,70,.10); }
+/* Typographic hierarchy inside the scroll narrative. Do not change its DOM layout. */
+.cr-section h3 { color: var(--rdu-ink); font-size: clamp(1.1rem, 1.5vw, 1.4rem); letter-spacing: -.01em; }
+.cr-section p { color: var(--rdu-ink); line-height: 1.65; }
+.cr-section strong { color: #b65f35; }
+/* Keep figures visually distinct from the background. */
+.cr-section img { border: 1px solid rgba(35,55,70,.08); }
+@media (max-width: 700px) {
+  .takeaway { padding: .7rem 1rem; }
+  .cr-section h3 { font-size: 1.1rem; }
+}
+/* Intentionally leave Closeread's sticky positioning and step heights alone. */
+
+/* SVG panels have matching warm backgrounds and switch as narrative references change. */
+.cr-section img[src$=".svg"] { background: #faf8f3; border-radius: 8px; }
+.cr-section h3 { margin-bottom: .9rem; }
+.cr-section p { max-width: 49ch; font-size: 1.08rem; }
+
+
+/* Keep Closeread's built-in positioning and scroll triggers intact. */
+.cr-section p { font-size: 1.05rem; line-height: 1.55; margin-block: .55rem; }
+.cr-section h3 { margin-block: .65rem; }
+.cr-section img { width: 100%; height: auto; }
+
+
+
+/* Larger SVGs: size the actual image, not its narrow Closeread wrapper. */
+@media (min-width: 900px) {
+  .cr-section img[src$=".svg"] {
+    display: block !important;
+    width: min(780px, 53vw) !important;
+    min-width: min(780px, 53vw) !important;
+    max-width: none !important;
+    height: auto !important;
+    transform: translateX(-50%) !important;
+    position: relative !important;
+    left: 50% !important;
+  }
+}
+
+
+/* Compact the narrative scroll steps without touching the sticky figure.
+   Closeread versions use .cr-step for the text-trigger blocks. */
+@media (min-width: 900px) {
+  .cr-section .cr-step {
+    min-height: 58vh !important;
+    height: auto !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .cr-section .cr-step > :first-child { margin-top: 0 !important; }
+  .cr-section .cr-step > :last-child { margin-bottom: 0 !important; }
+}
+@media (max-width: 899px) {
+  .cr-section .cr-step { min-height: 72vh !important; height: auto !important; }
+}
